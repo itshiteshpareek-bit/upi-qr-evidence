@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>UPI QR Evidence</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2ef;color:#142b24;font:1rem/1.5 system-ui,sans-serif}main{max-width:48rem;margin:auto;padding:2.5rem 1rem}h1{font-size:clamp(2.3rem,7vw,4rem);letter-spacing:-.06em;line-height:1;margin:0}h2{margin-top:0;font-size:1.35rem}section{background:#fff;border:1px solid #cbd8d0;border-radius:1rem;padding:1.25rem;margin-top:1rem}label{display:block;margin-top:.8rem;font-weight:600}input,textarea{display:block;width:100%;margin:.3rem 0 .7rem;font:inherit;color:inherit;padding:.55rem;border:1px solid #81998d;border-radius:.4rem}button{background:#174e3e;color:white;font:inherit;font-weight:650;border:0;border-radius:.5rem;padding:.6rem 1rem;margin:.25rem 0;cursor:pointer}button.secondary{background:#e0ede6;color:#174e3e}button:disabled{opacity:.55;cursor:default}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf2ef;padding:.75rem;border-radius:.4rem}small{display:block;color:#365548}
+</style>
+<main>
+<header><h1>UPI QR Evidence</h1><p>Read a payment QR and prepare a report you can share privately with your bank or investigators. Processing stays in this browser.</p></header>
+<section aria-labelledby="scan-title">
+<h2 id="scan-title">Read payment details</h2>
+<label for="image">QR screenshot</label>
+<input type="file" id="image" accept="image/*">
+<small id="support"></small>
+<label for="payload">Or paste the decoded UPI payment text</label>
+<textarea id="payload" rows="2" placeholder="upi://pay?…"></textarea>
+<button id="parse">Read payment text</button>
+<button id="demo" class="secondary">Try fictional example</button>
+<p id="status" role="status"></p>
+<pre id="details" hidden></pre>
+<small>QR fields are unverified. They cannot establish a person’s identity or location.</small>
+</section>
+<section aria-labelledby="report-title">
+<h2 id="report-title">Add transaction evidence</h2>
+<label>Amount paid (INR)<input id="amount" inputmode="decimal"></label>
+<label>Transaction reference / UTR<input id="reference"></label>
+<label>Payment date<input id="date" type="date"></label>
+<label>Complaint reference<input id="complaint"></label>
+<label>Notes<textarea id="notes" rows="3"></textarea></label>
+<button id="export">Download text report</button>
+<button id="clear" class="secondary">Clear all</button>
+<p id="report-status" role="status"></p>
+</section>
+</main>
+<script src="./app.js"></script>
+</html>
